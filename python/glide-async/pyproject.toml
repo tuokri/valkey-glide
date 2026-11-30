@@ -1,6 +1,6 @@
 [project]
 name = "valkey-glide"
-dynamic = ["version"]
+version = "2.7.0.dev0"
 description = "Valkey GLIDE Async client. Supports Valkey and Redis OSS."
 requires-python = ">=3.9"
 dependencies = [
@@ -38,8 +38,9 @@ classifiers = [
 otel = ["opentelemetry-api>=1.6.0"]
 
 [build-system]
-requires = ["maturin==1.14.1"]
-build-backend = "maturin"
+requires = ["maturin==1.14.1", "grpcio-tools"]
+build-backend = "glide_git_backend"
+backend-path = ["build_backend"]
 
 [tool.maturin]
 python-source = "python"
