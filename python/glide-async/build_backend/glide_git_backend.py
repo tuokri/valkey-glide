@@ -99,7 +99,7 @@ def _build_ffi(dest: Path) -> None:
     lib_name = FFI_LIB_NAMES.get(platform.system())
     if lib_name is None:
         raise RuntimeError(f"unsupported platform: {platform.system()}")
-    target_dir = FFI_DIR / "target"
+    target_dir = Path(os.environ["CARGO_TARGET_DIR"])
     cmd = [
         "cargo",
         "rustc",
@@ -118,6 +118,8 @@ def _build_ffi(dest: Path) -> None:
 
 
 def _vendor_glide_shared() -> None:
+    # Share one target dir between the three Rust builds to save disk and time.
+    os.environ.setdefault("CARGO_TARGET_DIR", str(GLIDE_ROOT / "target"))
     if VENDORED_SHARED.exists():
         shutil.rmtree(VENDORED_SHARED)
     shutil.copytree(SHARED_PKG_SRC, VENDORED_SHARED)
